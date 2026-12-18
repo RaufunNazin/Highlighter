@@ -1,0 +1,342 @@
+{
+  "primary_tolerance_sec": 15.0,
+  "ablation_model": "bert",
+  "table2_summary": {
+    "total_matches": 3,
+    "total_events": 37,
+    "total_annotated_duration_sec": 347.0,
+    "category_counts": {
+      "Goal": 9,
+      "Penalty kick + Goal": 7,
+      "Foul leading to penalty": 5,
+      "Yellow card": 5,
+      "Goalkeeper save": 4,
+      "End of match": 3,
+      "Penalty kick": 2,
+      "Goalkeeper clash / open goal": 1,
+      "Own goal": 1
+    }
+  },
+  "table3_system_metrics": {
+    "bert": {
+      "display_name": "BERT",
+      "model_id": "monologg/bert-base-cased-goemotions-original",
+      "device": "mps:0",
+      "inference_latency_ms": 12.76,
+      "total_clip_count": 22,
+      "decision_confidence": 0.947,
+      "cold_start_time_sec": 2.38,
+      "throughput_subs_per_sec": 78.39,
+      "speed_ratio": 0.9876,
+      "efficiency_score": 0.9347
+    },
+    "albert": {
+      "display_name": "ALBERT",
+      "model_id": "bhadresh-savani/albert-base-v2-emotion",
+      "device": "mps:0",
+      "inference_latency_ms": 13.09,
+      "total_clip_count": 13,
+      "decision_confidence": 0.637,
+      "cold_start_time_sec": 2.13,
+      "throughput_subs_per_sec": 76.39,
+      "speed_ratio": 0.9624,
+      "efficiency_score": 0.6131
+    },
+    "roberta": {
+      "display_name": "RoBERTa",
+      "model_id": "SamLowe/roberta-base-go_emotions",
+      "device": "mps:0",
+      "inference_latency_ms": 12.6,
+      "total_clip_count": 29,
+      "decision_confidence": 0.815,
+      "cold_start_time_sec": 2.28,
+      "throughput_subs_per_sec": 79.38,
+      "speed_ratio": 1.0,
+      "efficiency_score": 0.8154
+    }
+  },
+  "table4_detection_accuracy": [
+    {
+      "model_key": "bert",
+      "model": "BERT",
+      "tp": 16,
+      "fp": 6,
+      "fn": 21,
+      "precision": 0.7273,
+      "recall": 0.4324,
+      "f1_score": 0.5424,
+      "macro_precision": 0.7381,
+      "macro_recall": 0.4268,
+      "macro_f1": 0.5365
+    },
+    {
+      "model_key": "albert",
+      "model": "ALBERT",
+      "tp": 9,
+      "fp": 4,
+      "fn": 28,
+      "precision": 0.6923,
+      "recall": 0.2432,
+      "f1_score": 0.36,
+      "macro_precision": 0.7738,
+      "macro_recall": 0.2392,
+      "macro_f1": 0.3546
+    },
+    {
+      "model_key": "roberta",
+      "model": "RoBERTa",
+      "tp": 17,
+      "fp": 12,
+      "fn": 20,
+      "precision": 0.5862,
+      "recall": 0.4595,
+      "f1_score": 0.5152,
+      "macro_precision": 0.587,
+      "macro_recall": 0.448,
+      "macro_f1": 0.4964
+    }
+  ],
+  "table4d_lomo_cv": {
+    "tolerance_sec": 15.0,
+    "candidate_thresholds": [
+      0.38,
+      0.4,
+      0.42,
+      0.43,
+      0.44,
+      0.46,
+      0.48
+    ],
+    "models": {
+      "bert": {
+        "aggregate": {
+          "tp": 15,
+          "fp": 6,
+          "fn": 22,
+          "total_pred_clips": 21,
+          "total_gt_events": 37,
+          "micro_precision": 0.7143,
+          "micro_recall": 0.4054,
+          "micro_f1": 0.5172,
+          "macro_precision": 0.7214,
+          "macro_recall": 0.3965,
+          "macro_f1": 0.5032
+        },
+        "folds": [
+          {
+            "holdout_match": "match_01_france_argentina",
+            "selected_threshold": 0.44,
+            "train_f1": 0.5143,
+            "heldout_tp": 7,
+            "heldout_fp": 3,
+            "heldout_fn": 7,
+            "heldout_precision": 0.7,
+            "heldout_recall": 0.5,
+            "heldout_f1": 0.5833
+          },
+          {
+            "holdout_match": "match_02_argentina_netherlands",
+            "selected_threshold": 0.44,
+            "train_f1": 0.55,
+            "heldout_tp": 5,
+            "heldout_fp": 2,
+            "heldout_fn": 7,
+            "heldout_precision": 0.7143,
+            "heldout_recall": 0.4167,
+            "heldout_f1": 0.5263
+          },
+          {
+            "holdout_match": "match_03_france_croatia",
+            "selected_threshold": 0.46,
+            "train_f1": 0.5714,
+            "heldout_tp": 3,
+            "heldout_fp": 1,
+            "heldout_fn": 8,
+            "heldout_precision": 0.75,
+            "heldout_recall": 0.2727,
+            "heldout_f1": 0.4
+          }
+        ]
+      },
+      "albert": {
+        "aggregate": {
+          "tp": 13,
+          "fp": 15,
+          "fn": 24,
+          "total_pred_clips": 28,
+          "total_gt_events": 37,
+          "micro_precision": 0.4643,
+          "micro_recall": 0.3514,
+          "micro_f1": 0.4,
+          "macro_precision": 0.4667,
+          "macro_recall": 0.3449,
+          "macro_f1": 0.3927
+        },
+        "folds": [
+          {
+            "holdout_match": "match_01_france_argentina",
+            "selected_threshold": 0.38,
+            "train_f1": 0.4186,
+            "heldout_tp": 6,
+            "heldout_fp": 6,
+            "heldout_fn": 8,
+            "heldout_precision": 0.5,
+            "heldout_recall": 0.4286,
+            "heldout_f1": 0.4615
+          },
+          {
+            "holdout_match": "match_02_argentina_netherlands",
+            "selected_threshold": 0.4,
+            "train_f1": 0.4737,
+            "heldout_tp": 4,
+            "heldout_fp": 6,
+            "heldout_fn": 8,
+            "heldout_precision": 0.4,
+            "heldout_recall": 0.3333,
+            "heldout_f1": 0.3636
+          },
+          {
+            "holdout_match": "match_03_france_croatia",
+            "selected_threshold": 0.38,
+            "train_f1": 0.4615,
+            "heldout_tp": 3,
+            "heldout_fp": 3,
+            "heldout_fn": 8,
+            "heldout_precision": 0.5,
+            "heldout_recall": 0.2727,
+            "heldout_f1": 0.3529
+          }
+        ]
+      },
+      "roberta": {
+        "aggregate": {
+          "tp": 17,
+          "fp": 16,
+          "fn": 20,
+          "total_pred_clips": 33,
+          "total_gt_events": 37,
+          "micro_precision": 0.5152,
+          "micro_recall": 0.4595,
+          "micro_f1": 0.4857,
+          "macro_precision": 0.5387,
+          "macro_recall": 0.448,
+          "macro_f1": 0.4709
+        },
+        "folds": [
+          {
+            "holdout_match": "match_01_france_argentina",
+            "selected_threshold": 0.42,
+            "train_f1": 0.5,
+            "heldout_tp": 8,
+            "heldout_fp": 9,
+            "heldout_fn": 6,
+            "heldout_precision": 0.4706,
+            "heldout_recall": 0.5714,
+            "heldout_f1": 0.5161
+          },
+          {
+            "holdout_match": "match_02_argentina_netherlands",
+            "selected_threshold": 0.43,
+            "train_f1": 0.5116,
+            "heldout_tp": 6,
+            "heldout_fp": 5,
+            "heldout_fn": 6,
+            "heldout_precision": 0.5455,
+            "heldout_recall": 0.5,
+            "heldout_f1": 0.5217
+          },
+          {
+            "holdout_match": "match_03_france_croatia",
+            "selected_threshold": 0.43,
+            "train_f1": 0.56,
+            "heldout_tp": 3,
+            "heldout_fp": 2,
+            "heldout_fn": 8,
+            "heldout_precision": 0.6,
+            "heldout_recall": 0.2727,
+            "heldout_f1": 0.375
+          }
+        ]
+      }
+    }
+  },
+  "table5_ablation": [
+    {
+      "config_key": "full_highlighter",
+      "configuration": "Full Highlighter",
+      "tp": 16,
+      "fp": 6,
+      "fn": 21,
+      "clip_count": 22,
+      "precision": 0.7273,
+      "recall": 0.4324,
+      "f1_score": 0.5424
+    },
+    {
+      "config_key": "without_player_names",
+      "configuration": "Without player-name heuristics",
+      "tp": 15,
+      "fp": 10,
+      "fn": 22,
+      "clip_count": 25,
+      "precision": 0.6,
+      "recall": 0.4054,
+      "f1_score": 0.4839
+    },
+    {
+      "config_key": "without_historical_dict",
+      "configuration": "Without historical dictionary",
+      "tp": 16,
+      "fp": 11,
+      "fn": 21,
+      "clip_count": 27,
+      "precision": 0.5926,
+      "recall": 0.4324,
+      "f1_score": 0.5
+    },
+    {
+      "config_key": "without_prosodic_cues",
+      "configuration": "Without prosodic cues",
+      "tp": 12,
+      "fp": 48,
+      "fn": 25,
+      "clip_count": 60,
+      "precision": 0.2,
+      "recall": 0.3243,
+      "f1_score": 0.2474
+    },
+    {
+      "config_key": "without_duration_filter",
+      "configuration": "Without duration filter",
+      "tp": 17,
+      "fp": 9,
+      "fn": 20,
+      "clip_count": 26,
+      "precision": 0.6538,
+      "recall": 0.4595,
+      "f1_score": 0.5397
+    },
+    {
+      "config_key": "without_temporal_merging",
+      "configuration": "Without temporal merging",
+      "tp": 20,
+      "fp": 45,
+      "fn": 17,
+      "clip_count": 65,
+      "precision": 0.3077,
+      "recall": 0.5405,
+      "f1_score": 0.3922
+    },
+    {
+      "config_key": "without_all_heuristics",
+      "configuration": "Without all hybrid heuristics",
+      "tp": 26,
+      "fp": 678,
+      "fn": 11,
+      "clip_count": 704,
+      "precision": 0.0369,
+      "recall": 0.7027,
+      "f1_score": 0.0702
+    }
+  ]
+}

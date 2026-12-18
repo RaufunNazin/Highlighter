@@ -65,7 +65,7 @@ def process_video_task(self, video_filename: str, subtitle_filename: str, model_
             user_id=user_id,
             model_key=model_key,
             analysis_time=metrics["analysis_time"],
-            highlights_found=metrics["highlights_found"],
+            highlights_found=metrics.get("clip_count", metrics["highlights_found"]),
             avg_confidence=metrics["avg_confidence"],
             model_load_time=metrics["model_load_time"],
         )
@@ -122,12 +122,14 @@ def analyze_only_task(self, video_filename: str, subtitle_filename: str, model_k
         video_duration = get_video_duration(video_path)
         
         segments = []
-        for start_str, end_str in timestamps:
+        clip_scores = metrics.get("clip_scores", [])
+        for idx, (start_str, end_str) in enumerate(timestamps):
             try:
+                seg_score = clip_scores[idx] if idx < len(clip_scores) else metrics.get("avg_confidence", 0.0)
                 segments.append({
                     "start": round(convert_to_seconds(start_str), 3),
                     "end": round(convert_to_seconds(end_str), 3),
-                    "score": metrics.get("avg_confidence", 0.0),
+                    "score": seg_score,
                 })
             except Exception:
                 pass

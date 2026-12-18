@@ -111,7 +111,7 @@ async def create_segments(
         user_id=user.id,
         model_key=model_key,
         analysis_time=metrics["analysis_time"],
-        highlights_found=metrics["highlights_found"],
+        highlights_found=metrics.get("clip_count", metrics["highlights_found"]),
         avg_confidence=metrics["avg_confidence"],
         model_load_time=metrics["model_load_time"],
     )
@@ -376,7 +376,7 @@ async def websocket_analyze(websocket: WebSocket, db: Session = Depends(get_db))
             user_id=user_id_int,
             model_key=model_key,
             analysis_time=metrics["analysis_time"],
-            highlights_found=metrics["highlights_found"],
+            highlights_found=metrics.get("clip_count", metrics["highlights_found"]),
             avg_confidence=metrics["avg_confidence"],
             model_load_time=metrics["model_load_time"],
         )
